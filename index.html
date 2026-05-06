@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Bhavani Sampath — Transition & Implementation Manager. Logistics, Supply Chain, Power BI, Python, Automation, Client Onboarding.">
+<title>Bhavani Sampath — Logistics & Supply Chain</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ed;
+    --bg2: #edeae3;
+    --ink: #1a1814;
+    --ink2: #4a453e;
+    --ink3: #8a8278;
+    --accent: #c4521a;
+    --accent2: #e8763a;
+    --line: #d4cfc7;
+    --white: #fdfcfa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,242,237,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600; font-size: 1.1rem;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink2); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    padding: 6rem 4rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--line);
+  }
+  .hero-meta {
+    font-size: 0.72rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--ink3); margin-bottom: 2.5rem;
+  }
+  .hero-meta span { color: var(--accent); }
+  .hero-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-tagline {
+    font-size: 1.05rem; color: var(--ink2);
+    max-width: 460px; margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--ink2);
+    color: var(--ink2);
+    padding: 0.85rem 2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    text-decoration: none; background: transparent; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-right {
+    padding: 6rem 4rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-toc { list-style: none; }
+  .hero-toc li {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .hero-toc li:hover { color: var(--accent); }
+  .hero-toc li:first-child { border-top: 1px solid var(--line); }
+  .toc-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.75rem; color: var(--ink3);
+    min-width: 24px;
+  }
+  .toc-label {
+    font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.1em; font-size: 0.75rem;
+  }
+  .toc-arrow { margin-left: auto; color: var(--ink3); font-size: 0.8rem; }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  .stat-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--line);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.8rem; font-weight: 600;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink3);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 4rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.8rem; color: var(--accent);
+    font-weight: 400;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 300; letter-spacing: -0.02em;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem; color: var(--ink2);
+    margin-bottom: 1.5rem; line-height: 1.85;
+  }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+  .about-badges { display: flex; flex-direction: column; gap: 1rem; }
+  .badge {
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .badge-label {
+    font-size: 0.65rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--accent); margin-bottom: 0.3rem;
+  }
+  .badge-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* ── WORK ── */
+  #work { background: var(--bg); }
+  .work-grid { display: flex; flex-direction: column; gap: 0; }
+  .work-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .work-item:hover { background: rgba(196,82,26,0.04); padding-left: 1rem; }
+  .work-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.75rem; color: var(--ink3); padding-top: 0.3rem;
+  }
+  .work-content {}
+  .work-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-weight: 400;
+    margin-bottom: 0.6rem; letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .work-desc { font-size: 0.9rem; color: var(--ink2); margin-bottom: 1rem; max-width: 600px; }
+  .work-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.65rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 0.3rem 0.7rem;
+    background: var(--bg2); color: var(--ink2);
+    border: 1px solid var(--line);
+  }
+  .work-arrow {
+    font-size: 1.2rem; color: var(--ink3);
+    transition: transform 0.2s, color 0.2s;
+    align-self: center;
+  }
+  .work-item:hover .work-arrow { transform: translateX(4px); color: var(--accent); }
+
+  /* ── CAPABILITIES ── */
+  #capabilities { background: var(--ink); color: var(--white); }
+  #capabilities .section-title { color: var(--white); }
+  #capabilities .section-num { color: var(--accent2); }
+  #capabilities .section-header { border-bottom-color: rgba(255,255,255,0.1); }
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .cap-col {
+    padding: 2rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .cap-col:last-child { border-right: none; }
+  .cap-heading {
+    font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--accent2); margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .cap-list { list-style: none; }
+  .cap-list li {
+    font-size: 0.88rem; color: rgba(255,255,255,0.65);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: color 0.2s;
+  }
+  .cap-list li:hover { color: var(--white); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .exp-period {
+    font-family: 'Fraunces', serif;
+    font-size: 0.85rem; color: var(--ink3);
+    padding-top: 0.3rem;
+  }
+  .exp-period span { display: block; color: var(--accent); font-size: 0.75rem; margin-top: 0.3rem; }
+  .exp-role {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem; font-weight: 400;
+    margin-bottom: 0.3rem; letter-spacing: -0.01em;
+  }
+  .exp-company {
+    font-size: 0.78rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .exp-points { list-style: none; }
+  .exp-points li {
+    font-size: 0.88rem; color: var(--ink2);
+    padding: 0.35rem 0 0.35rem 1rem;
+    border-left: 2px solid var(--line);
+    margin-bottom: 0.4rem;
+    transition: border-color 0.2s;
+  }
+  .exp-points li:hover { border-left-color: var(--accent); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .edu-item {
+    padding: 2rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .edu-item:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .edu-school {
+    font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .edu-degree {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem; font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+  .edu-year { font-size: 0.78rem; color: var(--ink3); }
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .award-item {
+    padding: 1.2rem 1.5rem;
+    background: var(--ink);
+    color: var(--white);
+  }
+  .award-title {
+    font-size: 0.78rem; font-weight: 500;
+    margin-bottom: 0.3rem; color: var(--white);
+  }
+  .award-org { font-size: 0.68rem; color: rgba(255,255,255,0.5); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--accent);
+    color: var(--white);
+    text-align: center;
+    padding: 8rem 4rem;
+  }
+  .contact-headline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-headline em { font-style: italic; }
+  .contact-sub {
+    font-size: 1rem; color: rgba(255,255,255,0.75);
+    margin-bottom: 3.5rem; max-width: 500px; margin-left: auto; margin-right: auto;
+  }
+  .contact-links {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+  .contact-link {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 1.5rem 2.5rem;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    text-decoration: none; color: var(--white);
+    transition: background 0.2s;
+    min-width: 160px;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.2); }
+  .contact-link-label {
+    font-size: 0.65rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.6); margin-bottom: 0.4rem;
+  }
+  .contact-link-value { font-size: 0.88rem; font-weight: 400; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; color: var(--ink3);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--line); }
+    .hero-right { padding: 3rem 1.5rem; }
+    .stats-band { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BS / Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fade-in">
+    <p class="hero-meta">Vol. 01 · 2026 &nbsp;<span>Chennai, IN · 13.08°N 80.27°E</span></p>
+    <h1 class="hero-name">Bhavani<br><em>Sampath</em></h1>
+    <p class="hero-tagline">Logistics transitions. Supply chain automation. Turning complex onboarding challenges into seamless, scalable operations.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View Work →</a>
+      <a href="https://www.linkedin.com/in/" class="btn-outline" target="_blank">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-right fade-in" style="transition-delay:0.2s">
+    <ul class="hero-toc">
+      <li onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        <span class="toc-num">01</span>
+        <span class="toc-label">About</span>
+        <span class="toc-arrow">↓</span>
+      </li>
+      <li onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">
+        <span class="toc-num">02</span>
+        <span class="toc-label">Selected Work</span>
+        <span class="toc-arrow">↓</span>
+      </li>
+      <li onclick="document.getElementById('capabilities').scrollIntoView({behavior:'smooth'})">
+        <span class="toc-num">03</span>
+        <span class="toc-label">Capabilities</span>
+        <span class="toc-arrow">↓</span>
+      </li>
+      <li onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">
+        <span class="toc-num">04</span>
+        <span class="toc-label">Experience</span>
+        <span class="toc-arrow">↓</span>
+      </li>
+      <li onclick="document.getElementById('education').scrollIntoView({behavior:'smooth'})">
+        <span class="toc-num">05</span>
+        <span class="toc-label">Education & Credentials</span>
+        <span class="toc-arrow">↓</span>
+      </li>
+      <li onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <span class="toc-num">06</span>
+        <span class="toc-label">Contact</span>
+        <span class="toc-arrow">↓</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat-item fade-in">
+    <div class="stat-num">13+</div>
+    <div class="stat-label">Years in Logistics</div>
+  </div>
+  <div class="stat-item fade-in" style="transition-delay:0.1s">
+    <div class="stat-num">14</div>
+    <div class="stat-label">Direct Reports Led</div>
+  </div>
+  <div class="stat-item fade-in" style="transition-delay:0.2s">
+    <div class="stat-num">60+</div>
+    <div class="stat-label">Hours/Month Automated</div>
+  </div>
+  <div class="stat-item fade-in" style="transition-delay:0.3s">
+    <div class="stat-num">2×</div>
+    <div class="stat-label">Best Customer Service Award</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01 · About</span>
+    <h2 class="section-title">The intersection of operations & commercial strategy</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I sit where <strong>client onboarding meets operational excellence</strong> — thirteen years inside global logistics, building the frameworks, automations, and relationships that turn complex supply chain transitions into seamless, scalable delivery models.</p>
+      <p>Most recently at <strong>EUSU Logistics as Transition & Implementation Manager</strong>, and four years at Expeditors International managing global key accounts across Transcon. My approach combines process rigor — SOP development, Power BI dashboards, Excel automation workflows — with a commercial mindset shaped by years of owning client relationships and retention targets.</p>
+      <p>I hold an <strong>MBA in Logistics & Supply Chain from NIBM</strong> and a Post Graduate certification in <strong>AI & Machine Learning from Great Lakes and UT Austin</strong>, keeping me at the intersection of domain expertise and emerging technology. Open to Transition Manager, Implementation Manager, and Commercial roles in logistics.</p>
+    </div>
+    <div class="about-badges fade-in" style="transition-delay:0.2s">
+      <div class="badge">
+        <div class="badge-label">Current Role</div>
+        <div class="badge-value">Transition & Implementation Manager</div>
+      </div>
+      <div class="badge">
+        <div class="badge-label">MBA</div>
+        <div class="badge-value">Logistics & Supply Chain — NIBM</div>
+      </div>
+      <div class="badge">
+        <div class="badge-label">Certification</div>
+        <div class="badge-value">AI & ML — Great Lakes × UT Austin</div>
+      </div>
+      <div class="badge">
+        <div class="badge-label">Location</div>
+        <div class="badge-value">Chennai, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-header fade-in">
+    <span class="section-num">02 · Selected Work</span>
+    <h2 class="section-title">Automation & analytics projects</h2>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-item fade-in">
+      <div class="work-num">001</div>
+      <div class="work-content">
+        <h3 class="work-title">Pricing Automation Tool</h3>
+        <p class="work-desc">An Excel-based pricing engine that auto-calculates selling prices across trade lanes by pulling carrier rates, applying margin structures, and outputting client-ready quotes in under 5 minutes — replacing a 45-minute manual workflow and eliminating pricing errors.</p>
+        <div class="work-tags">
+          <span class="tag">Excel VBA</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Pricing</span>
+          <span class="tag">Logistics</span>
+        </div>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-item fade-in">
+      <div class="work-num">002</div>
+      <div class="work-content">
+        <h3 class="work-title">DSR Automation</h3>
+        <p class="work-desc">Daily Shipment Report automation using Excel macros and Power Query — connecting directly to operational data sources and generating the full report with a single click. Saved 40+ hours of manual reporting per month and freed the team for value-added customer work.</p>
+        <div class="work-tags">
+          <span class="tag">Power Query</span>
+          <span class="tag">Excel Macros</span>
+          <span class="tag">Reporting</span>
+          <span class="tag">Operations</span>
+        </div>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-item fade-in">
+      <div class="work-num">003</div>
+      <div class="work-content">
+        <h3 class="work-title">Power BI Operations Dashboard</h3>
+        <p class="work-desc">End-to-end Power BI dashboard connected to TMS exports and operational Excel data — tracking shipment volumes by trade lane, TAT performance, error rates, and customer satisfaction in real time. Replaced weekly email reports with live visibility for senior management.</p>
+        <div class="work-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Data Modeling</span>
+          <span class="tag">KPI Design</span>
+        </div>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-item fade-in">
+      <div class="work-num">004</div>
+      <div class="work-content">
+        <h3 class="work-title">Quote Sheet Automation</h3>
+        <p class="work-desc">Standardized quote sheet system where the salesperson inputs customer name, cargo details, and trade lane — the tool auto-populates rates, validity, terms and conditions, and formats everything into a professional PDF output. Ensured brand consistency and cut preparation time by 80%.</p>
+        <div class="work-tags">
+          <span class="tag">Excel VBA</span>
+          <span class="tag">PDF Export</span>
+          <span class="tag">Sales Enablement</span>
+          <span class="tag">Standardization</span>
+        </div>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-item fade-in">
+      <div class="work-num">005</div>
+      <div class="work-content">
+        <h3 class="work-title">End-to-End Client Transition Framework</h3>
+        <p class="work-desc">A structured 6-phase transition methodology — from sales handover through discovery, KT planning, SOP development, parallel run, to go-live — with governance templates, RAID logs, tollgate checklists, and stakeholder reporting dashboards. Delivered one major onboarding 2 days ahead of schedule.</p>
+        <div class="work-tags">
+          <span class="tag">Transition Management</span>
+          <span class="tag">SOP Design</span>
+          <span class="tag">Governance</span>
+          <span class="tag">Stakeholder Reporting</span>
+        </div>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="section-header fade-in">
+    <span class="section-num">03 · Capabilities</span>
+    <h2 class="section-title">What I bring to the table</h2>
+  </div>
+  <div class="cap-grid">
+    <div class="cap-col fade-in">
+      <div class="cap-heading">Analytics & BI</div>
+      <ul class="cap-list">
+        <li>Power BI</li>
+        <li>DAX & Data Modeling</li>
+        <li>Advanced Excel</li>
+        <li>Power Query</li>
+        <li>KPI Dashboard Design</li>
+        <li>MIS Reporting</li>
+      </ul>
+    </div>
+    <div class="cap-col fade-in" style="transition-delay:0.1s">
+      <div class="cap-heading">Automation & Tools</div>
+      <ul class="cap-list">
+        <li>Excel VBA / Macros</li>
+        <li>Python (pandas, ML)</li>
+        <li>Process Automation</li>
+        <li>SOP Development</li>
+        <li>CRM Tools</li>
+        <li>TMS Systems</li>
+      </ul>
+    </div>
+    <div class="cap-col fade-in" style="transition-delay:0.2s">
+      <div class="cap-heading">Supply Chain</div>
+      <ul class="cap-list">
+        <li>Ocean & Air Freight</li>
+        <li>Contract Logistics</li>
+        <li>Cold Chain</li>
+        <li>FTWZ Operations</li>
+        <li>Incoterms</li>
+        <li>Freight Forwarding</li>
+      </ul>
+    </div>
+    <div class="cap-col fade-in" style="transition-delay:0.3s">
+      <div class="cap-heading">Commercial & People</div>
+      <ul class="cap-list">
+        <li>Transition Management</li>
+        <li>Key Account Management</li>
+        <li>MBR / QBR Leadership</li>
+        <li>Team Leadership (14 FTEs)</li>
+        <li>Client Onboarding</li>
+        <li>Stakeholder Management</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-num">04 · Experience</span>
+    <h2 class="section-title">Career timeline</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item fade-in">
+      <div class="exp-period">2025 —<span>Present</span></div>
+      <div>
+        <div class="exp-role">Transition & Implementation Manager</div>
+        <div class="exp-company">EUSU Logistics · Chennai</div>
+        <ul class="exp-points">
+          <li>Directed end-to-end transition programs ensuring seamless migration from sales handover to steady-state operations</li>
+          <li>Built Pricing Automation, DSR Automation, Quote Sheet Automation, and Power BI dashboards — saving 60+ hours/month</li>
+          <li>Launched Domestic Logistics and temperature-controlled cargo solutions, creating new revenue streams</li>
+          <li>Re-engaged and onboarded a lost customer, contributing to business recovery and growth</li>
+          <li>Led cross-functional teams across operations, IT, billing, and customer service</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-period">2021 —<span>2025</span></div>
+      <div>
+        <div class="exp-role">Program Manager</div>
+        <div class="exp-company">Expeditors International · Chennai</div>
+        <ul class="exp-points">
+          <li>Managed global key accounts in Transcon and supervised end-to-end branch operations</li>
+          <li>Led a team of 14 direct reports with full accountability for client-facing operations and escalations</li>
+          <li>Drove KPI performance through continuous monitoring — Best Customer Service Award 2022 & 2023</li>
+          <li>Conducted MBRs and QBRs to ensure customer retention and relationship growth</li>
+          <li>Maintained strong carrier relationships for rate negotiation and space procurement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-period">2013 —<span>2016</span></div>
+      <div>
+        <div class="exp-role">Team Coach — Customer Service</div>
+        <div class="exp-company">DHL Express India · Chennai</div>
+        <ul class="exp-points">
+          <li>Coached agents through development and feedback, driving high performance and productivity</li>
+          <li>Monitored KPIs including service quality, turnaround time, and customer satisfaction</li>
+          <li>Received DHL Best Agent Award 2015 and Star of Excellence certificate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-period">2011 —<span>2013</span></div>
+      <div>
+        <div class="exp-role">Customer Service — Tele-calling & Email Support</div>
+        <div class="exp-company">Chola MS General Insurance · Chennai</div>
+        <ul class="exp-points">
+          <li>Managed service, product, and billing inquiries — responding to 150+ emails daily</li>
+          <li>Generated daily MIS reports to track performance metrics</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-in">
+    <span class="section-num">05 · Education & Credentials</span>
+    <h2 class="section-title">Academic foundation</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-item fade-in">
+      <div class="edu-school">National Institute of Business Management (NIBM)</div>
+      <div class="edu-degree">MBA — Logistics & Supply Chain Management</div>
+      <div class="edu-year">2025</div>
+    </div>
+    <div class="edu-item fade-in" style="transition-delay:0.1s">
+      <div class="edu-school">Great Lakes × The University of Texas at Austin</div>
+      <div class="edu-degree">Post Graduate Program — Artificial Intelligence & Machine Learning</div>
+      <div class="edu-year">2021</div>
+    </div>
+    <div class="edu-item fade-in" style="transition-delay:0.2s">
+      <div class="edu-school">Jaya Engineering College</div>
+      <div class="edu-degree">B.Tech — Information Technology</div>
+      <div class="edu-year">2011</div>
+    </div>
+    <div class="edu-item fade-in" style="transition-delay:0.3s">
+      <div class="edu-school">Languages</div>
+      <div class="edu-degree">Tamil · English · Hindi · Telugu</div>
+      <div class="edu-year">Multilingual</div>
+    </div>
+  </div>
+  <div class="awards-grid">
+    <div class="award-item fade-in">
+      <div class="award-title">🏆 Best Customer Service</div>
+      <div class="award-org">Expeditors International · 2022 & 2023</div>
+    </div>
+    <div class="award-item fade-in" style="transition-delay:0.1s">
+      <div class="award-title">🥇 DHL Best Agent Award</div>
+      <div class="award-org">DHL Express India · 2015</div>
+    </div>
+    <div class="award-item fade-in" style="transition-delay:0.2s">
+      <div class="award-title">⭐ Star of Excellence</div>
+      <div class="award-org">Special Appreciation — Customer Recognition</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-headline fade-in">Let's <em>build something</em><br>that moves cargo.</h2>
+  <p class="contact-sub fade-in">Open to Transition Manager, Implementation Manager, and Commercial roles in logistics and supply chain.</p>
+  <div class="contact-links fade-in">
+    <a href="mailto:bhava.13190@gmail.com" class="contact-link">
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value">bhava.13190@gmail.com</span>
+    </a>
+    <a href="tel:+919094679694" class="contact-link">
+      <span class="contact-link-label">Phone</span>
+      <span class="contact-link-value">+91 9094679694</span>
+    </a>
+    <a href="https://www.linkedin.com/in/" target="_blank" class="contact-link">
+      <span class="contact-link-label">LinkedIn</span>
+      <span class="contact-link-value">/in/bhavanisampath</span>
+    </a>
+    <a href="https://github.com/" target="_blank" class="contact-link">
+      <span class="contact-link-label">GitHub</span>
+      <span class="contact-link-value">/bhavanisampath</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Bhavani Sampath</span>
+  <span>Set in Fraunces & Outfit · Built for supply chain clarity</span>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Trigger hero elements on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .fade-in, .stats-band .fade-in').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 150);
+    });
+  });
+</script>
+</body>
+</html>
